@@ -137,7 +137,7 @@ setting::icon_opacity {
 setting::show_labels {
     type: boolean;
     label: tr("🔤 Text | Show text");
-    default: true;
+    default: true;     ← خليها false
 }
 setting::label_zoom {
     type: double;
