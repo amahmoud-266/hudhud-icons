@@ -1,7 +1,7 @@
 meta {
     title: "Hudhud";
-    version: "5.0";
-    description: "Hudhud signs. Icons are embedded in this file (fast, no downloads). Right-click > Style settings.";
+    version: "5.1";
+    description: "Hudhud signs + MapRoulette issue types. Icons are embedded in this file (fast, no downloads). Right-click > Style settings.";
     author: "Hudhud Team";
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABgFBMVEUYPUAxyWgWNzsYQUIJePo01Gv7/P0YhP0qolwlifwcWkckhlQJLTMttmMAbP4om1ocZUksrGEXS2oUYqwblFEid1Dq7vMVVowbcs3Y5PENidgsSU8gZExMZmxIl/tyh4uZqKyJuvWUx7GdxfKtzfPL3/gYQD8bVH0TX64YbcMUiksckp4en7sbtZQ9W14gaa0le9cilIQykPgkrbUoyl000F9DXmNOo3pHrIBheX13sfF5zJp325qClJqCs5+8wcan2L211frY8ucAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA86IBBAAAAgHRSTlP/////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5DYAAAAAFxSURBVHjafZOHjoMwDIYTB0ygUKCDzuvu7b33ev+HOieE1VP6S0iJ/UX27wTGKsHQJ10zm0CovH8FwgZ0NHAElryArucRIMBaYuiRhva8cBTQtQMDlfc6e1vwPIfZAGC6wom9QscheYM9LSjA+d+CMIKuBsQhrZsnjZjOH4MOsBojjW40cCZjGfcDqN2Ha3SnAa7XXAZVK9xo3Kb82GxctwVN4J7fznynff5Q8ESIWgn+/ouIP/5FvtNE3xCqwd4bpUf0PcdSxlFOcFHYZDDJcO07/ha/QuVx2iiiZjTHLXXY9hEvgcYEgQbScpbhApfKgzPCA3VKQMut1SDgAzcayAog0UAxDAGPiDMiljjSr2EXoEYXmK1fN4gvodBAPweqxxR8k0fM5iHk+5gANxIV0Oo9rVafEzKZByLlIi5vDATN6rSXFHkI3PooVQWepjKdFud3XKoAj6IoLX8pkLqF2qNSAS5LU6J5nbsBMwU3yfd/DFsUQwOalGcAAAAASUVORK5CYII=";
 }
@@ -137,7 +137,7 @@ setting::icon_opacity {
 setting::show_labels {
     type: boolean;
     label: tr("🔤 Text | Show text");
-    default: true;     ← خليها false
+    default: false;
 }
 setting::label_zoom {
     type: double;
@@ -158,6 +158,272 @@ setting::label_color {
     type: color;
     label: tr("🔤 Text | Color");
     default: #ffffff;
+}
+
+
+/* ============================================================
+   MAPROULETTE ISSUE TYPES (merged from MapRoulette_Hudhud.mapcss)
+   ============================================================ */
+/* ============================================ */
+/* 1. Reported Speed Node Style - km/h          */
+/* White circle + colored stroke per speed      */
+/* ============================================ */
+
+/* Step 1: Extract speed + set class */
+node[user_comment =~ /.*Reported speed is [0-9]+ km\/h.*/] {
+    speedprop: get(split("km/h", get(split("speed is ", tag("user_comment")), 1)), 0);
+    set speedclass;
+}
+
+/* Step 2: Base white circle */
+node[prop(speedclass, default)]::core_speednodebg {
+    symbol-shape: circle;
+    symbol-size: 23;
+    symbol-fill-color: white;
+    symbol-stroke-width: 5;
+    z-index: 1;
+}
+
+/* Step 3: Stroke color per speed value */
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 5 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg   { symbol-stroke-color: #ff5656; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 10 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #b80022; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 15 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #00da8b; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 20 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #e3cc82; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 30 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #4d4dff; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 40 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #4d4d00; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 45 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #fd6eaa; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 50 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #07f807; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 60 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #9f9fff; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 70 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #ee8b00; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 80 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #f90808; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 90 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg  { symbol-stroke-color: #07f8f8; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 100 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg { symbol-stroke-color: #f807f8; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 110 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg { symbol-stroke-color: #7807f8; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 120 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg { symbol-stroke-color: #b69b20; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 130 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg { symbol-stroke-color: #c0f100; }
+node["user_comment"=~/\[SYSTEM NOTE\] Reported speed is 140 km\/h \[END OF SYSTEM NOTE\]/]::core_speednodebg { symbol-stroke-color: #438100; }
+
+/* Step 4: Text (speed number) on top */
+node[prop(speedclass, default)]::core_speednodefg {
+    text: prop(speedprop, default);
+    font-size: 11;
+    font-weight: bold;
+    text-color: black;
+    font-family: "Arial Black";
+    text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+    text-offset-x: 2;
+    text-offset-y: 0;
+    major-z-index: 15.0;
+}
+
+/* ============================================================ */
+/* 0. Common label style for every issue_type                   */
+/*    (label appears under the icon)                            */
+/* ============================================================ */
+node[issue_type] {
+    font-size: 11;
+    font-weight: bold;
+    text-color: black;
+    text-halo-color: white;
+    text-halo-radius: 2;
+    text-anchor-horizontal: center;
+    text-anchor-vertical: below;
+}
+
+/* ============================================================ */
+/* 2. SEATBELT_OR_MOBILE_PHONE_CAMERA                           */
+/*    Icon: From-Mahmoud/Mobile_Camera/No cell & seatbelt.png   */
+/* ============================================================ */
+node[issue_type=SEATBELT_OR_MOBILE_PHONE_CAMERA] {
+    icon-image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABgFBMVEX9/PwGBQUTEhLo6OY4Nzb29fNZWVdoaGd8e3mWlZTU1NO5ubfKysgqKSiKiomoqKaAfn1IR0bkKCniExPcDg/miIjaFBPok5PiVVaAgH7dSUnjZWNgX10hIB5gYF6hoJ7jS0r419fg4N7o6OZCQT+YoaDAwL/h4d6WoJ+vLTCgn57OJSXeXV3hDxPgHyL+zs4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaMilMAAAAgHRSTlP+/v/+/8T+/////////v///////////////////////////8T////E//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANfil2AAAAMvSURBVHja3ZfZduIwDIal2DhObCekLIWWpUDb2Wfe/+1G3rJAUjJwMXPmv+AcHOuLJMuyA5+AxG4UwCc4ZWIjbtRGlCeYbPAOyQlMUkyuq8/YDq8dAGWutc77NRD98ZjnInqAGQyruFDmVYAcA8iH42fjAMN5GQnA/wkQ1v5WAKIRgrcQ+GcATEr7953XQN6qg7dfCz+9jMUiSRlrlhGTHCTnKYMKo30L8Pkwf7STTbdSjK49wBLcwyRn0V6xdRPCYbl8BGbc5K2xim/xADT0ujC0Q2/fzsHbYf5ABOsdTXVyMFQRICAEjyxDb99N4vdZJCTS5cDPzkIOugBrb4c6q/C89ITOhreAixBS/37hkjhtltEThOHceHHTAGwSuYNqFu0z1gXAM0WxaJeAxsYDNIzRMgoNqQn2l4VEPswXfQCax+pRFu17Snm17PgQAUiLoaTvw1VR218CmI2i5UMNKEHEvG4Z2VfO/hKQpfA8bxE8IKH5Euv6d/YE7NtMJUpYzR5mizNAyVwesLaXig0AKNhVE0UEHEtXlbV9hjtbqAMAWP2IPoQc+OJt7Av7Uw0DGh9aAKwEvnp7xS3qI0BNaAMUi/4Lcp+7LA4CIkEnDYBmOPsS0xGAQGh7kNmnFezxDDDtB8CLI6Q1oLLvf7X1MxIQCKJwgMLFz139BUB1DeAIj6AtIM8b+3OAHATAkyPYQtL2SbAfHQJtrScXRY4bb1+E7SRgS/1pBCD6sPf2eUWbebfZUVpSIQcBe5az+m5jCdTlXBOFdkch9SZx3xyDbvOVRPj5MLX2X7s3ru3QKvgDGLlr4Xb4afbN2mvTFWdDAMcPDcMdCy/Lrv9RvA+gAiCF2IKol3zh7oDVOfcy1N/DAXkB8McZqchiLjQcoLRLqI6xKxZg/CL0ANT5Ra70ayOB1iaOkX/gLrd4CQAteEt0ivjTGUVOz5QqlVKakUtY31DW4+6JtJMLZe/CWpfSYDxm16MB3ct2+440veOadzcgud+DaQ0o/gogsQB5HZCMycG/Dfj4k+f6MrJ0ULbPBkCqBvWuh1V/9iW3frfWH573ffoWht8sk03gxO7S6Tf5dUFLGQQ1IwAAAABJRU5ErkJggg==";
+    icon-width: 28;
+    icon-height: 28;
+    icon-opacity: 1.0;
+    text: "Mobile & Seatbelt Camera";
+    text-color: rgb(40, 120, 0);
+}
+
+/* ============================================================ */
+/* 3. TRAFFIC_LIGHT_CAMERA                                      */
+/*    Traffic-signal icon from main_street.mapcss               */
+/*    (highway=traffic_signals) + small camera badge            */
+/* ============================================================ */
+node[issue_type=TRAFFIC_LIGHT_CAMERA] {
+    icon-image: "presets/vehicle/traffic_signals.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Traffic Light Camera";
+    text-color: #c00000;
+}
+node[issue_type=TRAFFIC_LIGHT_CAMERA]::tl_camera_badge {
+    icon-image: "presets/vehicle/restriction/speed_camera.svg";
+    icon-width: 14;
+    icon-height: 14;
+    icon-offset-x: 12;
+    icon-offset-y: -10;
+    major-z-index: 5;
+}
+
+/* ============================================================ */
+/* 4. TRAFFIC_LIGHT                                             */
+/*    Same traffic-signal icon, no camera badge                 */
+/* ============================================================ */
+node[issue_type=TRAFFIC_LIGHT] {
+    icon-image: "presets/vehicle/traffic_signals.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Traffic Light";
+}
+
+/* ============================================================ */
+/* 5. LANE_CHECK_CAMERA                                         */
+/*    Icon: mapsn/transparent_background.png (lane camera)      */
+/* ============================================================ */
+node[issue_type=LANE_CHECK_CAMERA] {
+    icon-image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABgFBMVEX+/v4xMTHhqQPeogDrymUlJSWpqquFipEWWbzGyMu2uLrl5eYAAABTU1NjY2PwtQHktSqTlZmVmqLhqQBHR0fT1NcjYcB7gYvryF7257n//wB3d3fiqgLK2e/gqAAgYL89dMe5vML/qgDhqABvmNXUqgDdqAB4foiCptvepgDf4OP/vwBLfstPgcxgjdGfo6qdueO/fwC/vwChvOS7z+y+0O3fqAP/zAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACfxIzBAAAAgHRSTlP///7+//////////8A/////v//lf///////wH/3P8z////A7T/BjT//4z/BP//////BAT////eBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEw9+a8AAAITSURBVHja7Zdrd6IwEIZDYhISohAuiteqbe29e9/9//9sB1sBkVvC6X7pzhd1TvIwM3nJ8UVqodQmWmHjWEUHBZvRQj1F2MfEOGBT9KQWaH977RMSpCPDSANC/OvbPVIPPgnmyCLmAfEjhTYYB8gyAow3KPLJ3BYwhxLQyr6ArIQVwiS1B6QEA2BUyiSsIWQtYFQFaNoYcdIDIKnTGDQu9gneAFiWAO8PLiVOXchJDqsCJrTYPtZCSO4UBMqOa9gYsOMuAH1fjbyiqCzl6TgrqgdAXrZFpbd03nrqBFANP74+b1/X8BmfkrFzGkkXgDoeQjduFj+h6aKvvJsuwAShtTudXk3dLfTtXBxuJwCO+d6dQgFX7rro4V8CBrdQDPGX1RCPPaAfL9ubs2Mc9z7GRiHxvkIqSXliJ+XjyySFXBq+TINfZ0FpvwtFf9SVBlOSwy5V0/gP6ADsdD55qXcWADYLT1/DGbMAaJ4/dse1OcDjPNdewrlnDBCzYpPHZ8IYAP8USvNgyScUkvhyNjbBhCGgJKMWKbUAQn52hUgemgFARuct1EupGVCWUYuUWgBhpeQwFJ9MSIlMeqRaAOzu4tjDO2YAqMioUUpvgLRTRo1SygxHneWBxY/V3GMNFCzP71rTJeouUX0JOJquetvn9UqB7TsgFQ0xng9qoPX9swfz/c3efH8H853Z/4Od/d9k9v8vEp0p+ioJzOAAAAAASUVORK5CYII=";
+    icon-width: 28;
+    icon-height: 28;
+    text: "Lane Check Camera";
+    text-color: #303030;
+}
+
+/* ============================================================ */
+/* 6. SPEED_CAMERA / CAMERA (kept from the old style)           */
+/* ============================================================ */
+node[issue_type=SPEED_CAMERA], node[issue_type=CAMERA] {
+    icon-image: "presets/vehicle/restriction/speed_camera.svg";
+    set icon_z17;
+}
+
+relation[type=enforcement] >[role="device"] node[issue_type=SPEED_CAMERA],
+relation[type=enforcement] >[role="device"] node[issue_type=CAMERA] {
+    icon-image: "presets/vehicle/restriction/speed_camera.svg";
+    set icon_z17;
+}
+
+/* ============================================================ */
+/* 7. SPEED_BUMP                                                */
+/*    Icon: From-Mahmoud/speed_bump_style/speed_bump_new.png    */
+/* ============================================================ */
+node[issue_type=SPEED_BUMP] {
+    icon-image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABgFBMVEUAAADNHAD+/v7RIQL/AAABAQHJIwCwAADZVUB1dHTJDQDNHADMHQDLHADKHAB/AADOGwDMHADLHQD46OZramrYUz322NTVRy/nlondaFPjhHTvt6/KysrrpZrzy8UnJye/GwDRMxrTOiLa2trheGZbW1qamprMMwDsrKLxw7wWFhYzMzODg4O8u7vfcF3lGQDsJADgc1/44N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADmUlNeAAAAgHRSTlMA/P//Af8OA////y/PbpICE06y/////////////////wn///////8F/////////woO//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEzvVtcAAAJNSURBVHjatZeJkuIgEIa5IsZEE484OqPj3Mfeu+//cItCQ0IAA9n9y7LKg043X7p/gtB/FmPj1vPLa8T10aRGbMz6Ocbz9AicFRhjWiRXwdGKighlxVMLWJ7XY5pYBGMPJZaaJMHkaE7lerpISaFiNdYqElJgaEFhPV3Fg+CowC0toyNwVMoE5HvJeSJCFUGg5HEIa3X5m0blUFdVVAELlcD9NgUlY4VKYE/I75lMIaYlmGwCoS0haxqNEhDS2S0R2skU6HJwEZyVsoBHctGT3MdyaEtAE9DZUQa4i0PZQkiUpoCSVRFNIBBCgCiUGuFsT7ReIlByQEjXJgCgLK8H4GipEtiRlo6DUbJ3hfCJdHSjUP68glIjxHfdAJ/DUFYVIGyIpb1CGb6bzBzb2gG2Q6abaYIX0tPtAJROhFqPMoeAUek51kVoo/QaFVhRqwmcKL376EUIulcoPS1R6S6cEo/2sI/OFAII7ZZworTmmFtqujmNyljR2h9AT7e+URmEx8B6/3QTCHEQIchnVMaKPsMBPNOtY0VGh7d8s8nfDu3v3NNNWxH9o//5nJ8ypVP+HEbpQphnHeU2ys50s61IXP5rZul0sKebaQljRR9Q/Jesr+8+lMaKznNMbNvmNXPqVfyUO4yqa0XZFa17KI0V/Tgn+C0Pqz/dwnPM15VUGxUDK8I7MlgfGFByxN/hSN0004FqGjjE1mIX5hQnS6BEE/MpQuYY3jpSJ6WwQnikYJClZoBRUY4JUBbiTpqk69elE8Y9W1+aIV3/4PH+L4caJ4q8DtjGAAAAAElFTkSuQmCC";
+    icon-width: 26;
+    icon-height: 26;
+    icon-opacity: 1.0;
+    text: "Speed Bump";
+    text-color: black;
+    text-halo-color: rgb(52, 80, 208);
+    text-halo-radius: 1;
+    font-size: 12;
+}
+
+/* ============================================================ */
+/* 8. WRONG_SPEED_LIMIT                                         */
+/*    With "Reported speed is X km/h" -> coloured circle (sec 1)*/
+/*    Without it -> JOSM maxspeed sign                          */
+/* ============================================================ */
+node[issue_type=WRONG_SPEED_LIMIT][user_comment!~/Reported speed is [0-9]+ km\/h/] {
+    icon-image: "presets/vehicle/restriction/maxspeed.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Wrong Speed Limit";
+}
+
+/* ============================================================ */
+/* 9. CLOSED_BLOCKED_ROAD                                       */
+/*    Icon: From-Mahmoud/Block icon/Block_icon.png              */
+/* ============================================================ */
+node[issue_type=CLOSED_BLOCKED_ROAD] {
+    icon-image: "data:image/png;base64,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";
+    icon-width: 30;
+    icon-height: 30;
+    text: "Closed / Blocked Road";
+    text-color: #c00000;
+}
+
+/* ============================================================ */
+/* 10. GATE                                                     */
+/* ============================================================ */
+node[issue_type=GATE] {
+    icon-image: "presets/barrier/gate.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Gate";
+}
+
+/* ============================================================ */
+/* 11. MARK_AS_PRIVATE                                          */
+/*     Icon: MapRoulette_icons/private.svg (padlock)            */
+/* ============================================================ */
+node[issue_type=MARK_AS_PRIVATE] {
+    icon-image: "data:image/png;base64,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";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Mark as Private";
+    text-color: #7b2fbe;
+}
+
+/* ============================================================ */
+/* 12. WRONG_DIRECTION                                          */
+/*     Icon: MapRoulette_icons/wrong_direction.svg              */
+/* ============================================================ */
+node[issue_type=WRONG_DIRECTION] {
+    icon-image: "data:image/png;base64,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";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Wrong Direction";
+    text-color: #1f5fbf;
+}
+
+/* ============================================================ */
+/* 13. NEW_MISSING_ROAD                                         */
+/* ============================================================ */
+node[issue_type=NEW_MISSING_ROAD] {
+    icon-image: "presets/transport/way/way_road.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: "New / Missing Road";
+    text-color: #007a33;
+}
+
+/* ============================================================ */
+/* 14. UPDATE_ROAD_NAME                                         */
+/*     Shows the suggested name from user_comment if present    */
+/* ============================================================ */
+node[issue_type=UPDATE_ROAD_NAME] {
+    icon-image: "presets/misc/name.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: eval(cond(has_tag_key("user_comment"), concat("Name: ", tag("user_comment")), "Update Road Name"));
+}
+
+/* ============================================================ */
+/* 15. OTHER_ISSUE                                              */
+/*     Shows the user's comment (from zoom 17 on)               */
+/* ============================================================ */
+node[issue_type=OTHER_ISSUE] {
+    icon-image: "presets/misc/fixme.svg";
+    icon-width: 24;
+    icon-height: 24;
+    text: "Other Issue";
+    text-color: #b35900;
+}
+node|z17-[issue_type=OTHER_ISSUE][user_comment] {
+    text: concat("Other: ", tag("user_comment"));
+}
+
+/* ============================================================ */
+/* 16. Fallback: any new/unknown issue_type value               */
+/*     -> grey circle + the value itself as a label             */
+/* ============================================================ */
+node[issue_type][issue_type!=WRONG_SPEED_LIMIT][issue_type!=SPEED_BUMP][!is_prop_set(icon-image)] {
+    symbol-shape: circle;
+    symbol-size: 14;
+    symbol-fill-color: #9e9e9e;
+    symbol-stroke-color: black;
+    symbol-stroke-width: 1;
+    text: tag("issue_type");
 }
 
 /* ============================================================
