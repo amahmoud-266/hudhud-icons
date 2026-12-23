@@ -1,6 +1,6 @@
 meta {
     title: "Hudhud";
-    version: "5.1";
+    version: "5.2";
     description: "Hudhud signs + MapRoulette issue types. Icons are embedded in this file (fast, no downloads). Right-click > Style settings.";
     author: "Hudhud Team";
     icon: "{{img:Basic/Hudhud_Map.png:32}}";
@@ -424,6 +424,25 @@ node[issue_type][issue_type!=WRONG_SPEED_LIMIT][issue_type!=SPEED_BUMP][!is_prop
     symbol-stroke-color: black;
     symbol-stroke-width: 1;
     text: tag("issue_type");
+}
+
+/* ============================================================
+   MILITARY AREAS (note=عسكري) - do not draw inside
+   ============================================================ */
+area[note =~ /^\s*عسكر[يى]\s*$/] {
+    fill-color: #ff0000;
+    fill-opacity: 0.4;
+    fill-extent: none;
+    color: #ff0000;
+    width: 4;
+    opacity: 1;
+    text: "منطقة عسكرية - ممنوع الرسم";
+    text-position: center;
+    text-color: #ffffff;
+    text-halo-color: #b00000;
+    text-halo-radius: 2;
+    font-size: 14;
+    font-weight: bold;
 }
 
 /*@@GENERATED_SIGNS@@*/
