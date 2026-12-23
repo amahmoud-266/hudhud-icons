@@ -1,6 +1,6 @@
 meta {
     title: "Hudhud";
-    version: "5.1";
+    version: "5.2";
     description: "Hudhud signs + MapRoulette issue types. Icons are embedded in this file (fast, no downloads). Right-click > Style settings.";
     author: "Hudhud Team";
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABgFBMVEUYPUAxyWgWNzsYQUIJePo01Gv7/P0YhP0qolwlifwcWkckhlQJLTMttmMAbP4om1ocZUksrGEXS2oUYqwblFEid1Dq7vMVVowbcs3Y5PENidgsSU8gZExMZmxIl/tyh4uZqKyJuvWUx7GdxfKtzfPL3/gYQD8bVH0TX64YbcMUiksckp4en7sbtZQ9W14gaa0le9cilIQykPgkrbUoyl000F9DXmNOo3pHrIBheX13sfF5zJp325qClJqCs5+8wcan2L211frY8ucAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA86IBBAAAAgHRSTlP/////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5DYAAAAAFxSURBVHjafZOHjoMwDIYTB0ygUKCDzuvu7b33ev+HOieE1VP6S0iJ/UX27wTGKsHQJ10zm0CovH8FwgZ0NHAElryArucRIMBaYuiRhva8cBTQtQMDlfc6e1vwPIfZAGC6wom9QscheYM9LSjA+d+CMIKuBsQhrZsnjZjOH4MOsBojjW40cCZjGfcDqN2Ha3SnAa7XXAZVK9xo3Kb82GxctwVN4J7fznynff5Q8ESIWgn+/ouIP/5FvtNE3xCqwd4bpUf0PcdSxlFOcFHYZDDJcO07/ha/QuVx2iiiZjTHLXXY9hEvgcYEgQbScpbhApfKgzPCA3VKQMut1SDgAzcayAog0UAxDAGPiDMiljjSr2EXoEYXmK1fN4gvodBAPweqxxR8k0fM5iHk+5gANxIV0Oo9rVafEzKZByLlIi5vDATN6rSXFHkI3PooVQWepjKdFud3XKoAj6IoLX8pkLqF2qNSAS5LU6J5nbsBMwU3yfd/DFsUQwOalGcAAAAASUVORK5CYII=";
@@ -424,6 +424,25 @@ node[issue_type][issue_type!=WRONG_SPEED_LIMIT][issue_type!=SPEED_BUMP][!is_prop
     symbol-stroke-color: black;
     symbol-stroke-width: 1;
     text: tag("issue_type");
+}
+
+/* ============================================================
+   MILITARY AREAS (note=عسكري) - do not draw inside
+   ============================================================ */
+area[note =~ /^\s*عسكر[يى]\s*$/] {
+    fill-color: #ff0000;
+    fill-opacity: 0.4;
+    fill-extent: none;
+    color: #ff0000;
+    width: 4;
+    opacity: 1;
+    text: "منطقة عسكرية - ممنوع الرسم";
+    text-position: center;
+    text-color: #ffffff;
+    text-halo-color: #b00000;
+    text-halo-radius: 2;
+    font-size: 14;
+    font-weight: bold;
 }
 
 /* ============================================================
